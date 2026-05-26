@@ -53,4 +53,14 @@ public class Student implements Serializable, Comparable<Student> {
         this.cgpa = cgpa;
     }
 
+    // Comparable → sort by ID
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(this.id, other.id);
+    }
+
+    @Override
+    public String toString() {
+        return id + " | " + name + " | " + department + " | " + cgpa;
+    }
 }
