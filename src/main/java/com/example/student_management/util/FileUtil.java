@@ -22,4 +22,16 @@ public class FileUtil {
         }
     }
 
+    // LOAD (Deserialization)
+    public static ArrayList<Student> load() {
+        try (ObjectInputStream in =
+                     new ObjectInputStream(
+                             new FileInputStream(FILE_NAME))) {
+
+            return (ArrayList<Student>) in.readObject();
+
+        } catch (Exception e) {
+            return new ArrayList<>();
+        }
+    }
 }
