@@ -25,5 +25,24 @@ public class StudentService {
         return "Student added";
     }
 
+    // VIEW ALL (Iterator required)
+    public List<Student> getAll() {
+        List<Student> list = new ArrayList<>();
+        Iterator<Student> it = students.iterator();
+
+        while (it.hasNext()) {
+            list.add(it.next());
+        }
+        return list;
+    }
+
+    // SORT BY ID (Comparable)
+    public List<Student> sortById() {
+        List<Student> list = new ArrayList<>(students);
+        Collections.sort(list);
+        return list;
+    }
+
+    // SORT BY CGPA (Comparator)
 
 }
