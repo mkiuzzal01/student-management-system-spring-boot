@@ -44,5 +44,24 @@ public class StudentService {
     }
 
     // SORT BY CGPA (Comparator)
+    public List<Student> sortByCgpa() {
+        List<Student> list = new ArrayList<>(students);
+
+        list.sort((a, b) ->
+                Double.compare(b.getCgpa(), a.getCgpa()));
+
+        return list;
+    }
+
+    // UNIQUE DEPARTMENTS (Set)
+    public Set<String> departments() {
+        Set<String> set = new HashSet<>();
+        for (Student s : students) {
+            set.add(s.getDepartment());
+        }
+        return set;
+    }
+
+    // STACK OPERATIONS
 
 }
