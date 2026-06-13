@@ -63,5 +63,19 @@ public class StudentService {
     }
 
     // STACK OPERATIONS
+    public Stack<Student> getStack() {
+        return stack;
+    }
 
+    public Student peek() {
+        return stack.isEmpty() ? null : stack.peek();
+    }
+
+    public Student pop() {
+        return stack.isEmpty() ? null : stack.pop();
+    }
+
+    public List<Student> getInternalList() {
+        return students;
+    }
 }
