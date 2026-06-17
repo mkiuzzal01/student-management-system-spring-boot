@@ -29,5 +29,24 @@ public class StudentController {
     // ALL
     @GetMapping("/all")
     public List<Student> all() {
+        return service.getAll();
+    }
+
+    // SORT ID
+    @GetMapping("/sort/id")
+    public List<Student> sortId() {
+        return service.sortById();
+    }
+
+    // SORT CGPA
+    @GetMapping("/sort/cgpa")
+    public List<Student> sortCgpa() {
+        return service.sortByCgpa();
+    }
+
+    // UNIQUE DEPARTMENTS
+    @GetMapping("/departments")
+    public Set<String> departments() {
+        return service.departments();
 
 }
