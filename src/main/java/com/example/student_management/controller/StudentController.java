@@ -48,5 +48,23 @@ public class StudentController {
     @GetMapping("/departments")
     public Set<String> departments() {
         return service.departments();
+    }
+
+    // STACK
+    @GetMapping("/stack")
+    public Stack<Student> stack() {
+        return service.getStack();
+    }
+
+    @GetMapping("/stack/peek")
+    public Student peek() {
+        return service.peek();
+    }
+
+    @GetMapping("/stack/pop")
+    public Student pop() {
+        return service.pop();
+    }
+
 
 }
