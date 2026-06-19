@@ -66,5 +66,16 @@ public class StudentController {
         return service.pop();
     }
 
+    // SAVE FILE
+    @PostMapping("/save")
+    public String save() {
+        FileUtil.save(new ArrayList<>(service.getInternalList()));
+        return "Saved to file";
+    }
 
+    // LOAD FILE
+    @GetMapping("/load")
+    public ArrayList<Student> load() {
+        return FileUtil.load();
+    }
 }
