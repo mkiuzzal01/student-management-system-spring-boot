@@ -75,6 +75,10 @@ public class StudentService {
         return stack.isEmpty() ? null : stack.pop();
     }
 
+    public Optional<Student> findById(int id) {
+        return students.stream().filter(s -> s.getId() == id).findFirst();
+    }
+
     public List<Student> getInternalList() {
         return students;
     }
