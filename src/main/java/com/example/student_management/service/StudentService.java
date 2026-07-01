@@ -13,6 +13,12 @@ public class StudentService {
 
     // ADD STUDENT
     public String addStudent(Student s) {
+        if (s == null) {
+            throw new IllegalArgumentException("Student payload must not be null");
+        }
+        if (findById(s.getId()).isPresent()) {
+            return "Student with ID " + s.getId() + " already exists";
+        }
         students.add(s);
 
         stack.push(s);
