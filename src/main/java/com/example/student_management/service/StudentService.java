@@ -16,6 +16,9 @@ public class StudentService {
         if (s == null) {
             throw new IllegalArgumentException("Student payload must not be null");
         }
+        if (s.getCgpa() < 0.0 || s.getCgpa() > 4.0) {
+            return "CGPA must be between 0.0 and 4.0";
+        }
         if (findById(s.getId()).isPresent()) {
             return "Student with ID " + s.getId() + " already exists";
         }
