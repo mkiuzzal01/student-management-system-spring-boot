@@ -84,6 +84,21 @@ public class StudentService {
         return stack.isEmpty() ? null : stack.pop();
     }
 
+    public boolean updateStudent(int id, Student updated) {
+        Optional<Student> existingOpt = findById(id);
+        if (existingOpt.isEmpty() || updated == null) {
+            return false;
+        }
+        if (updated.getCgpa() < 0.0 || updated.getCgpa() > 4.0) {
+            return false;
+        }
+        Student existing = existingOpt.get();
+        existing.setName(updated.getName());
+        existing.setDepartment(updated.getDepartment());
+        existing.setCgpa(updated.getCgpa());
+        return true;
+    }
+
     public Optional<Student> findById(int id) {
         return students.stream().filter(s -> s.getId() == id).findFirst();
     }
