@@ -99,6 +99,14 @@ public class StudentService {
         return true;
     }
 
+    public boolean deleteById(int id) {
+        boolean removed = students.removeIf(s -> s.getId() == id);
+        if (removed) {
+            stack.removeIf(s -> s.getId() == id);
+        }
+        return removed;
+    }
+
     public Optional<Student> findById(int id) {
         return students.stream().filter(s -> s.getId() == id).findFirst();
     }
