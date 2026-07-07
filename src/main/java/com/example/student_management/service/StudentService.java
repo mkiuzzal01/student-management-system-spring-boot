@@ -63,6 +63,15 @@ public class StudentService {
     }
 
     // UNIQUE DEPARTMENTS (Set)
+    public List<Student> findByDepartment(String department) {
+        if (department == null || department.isBlank()) {
+            return List.of();
+        }
+        return students.stream()
+                .filter(s -> department.equalsIgnoreCase(s.getDepartment()))
+                .toList();
+    }
+
     public Set<String> departments() {
         Set<String> set = new HashSet<>();
         for (Student s : students) {
