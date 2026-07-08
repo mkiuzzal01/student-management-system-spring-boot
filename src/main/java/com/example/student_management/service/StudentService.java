@@ -120,6 +120,15 @@ public class StudentService {
         return students.stream().filter(s -> s.getId() == id).findFirst();
     }
 
+    public int replaceAllFromStorage(List<Student> loaded) {
+        students.clear();
+        stack.clear();
+        if (loaded != null) {
+            loaded.forEach(this::addStudent);
+        }
+        return students.size();
+    }
+
     public List<Student> getInternalList() {
         return students;
     }
