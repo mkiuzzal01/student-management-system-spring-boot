@@ -75,7 +75,9 @@ public class StudentService {
     public Set<String> departments() {
         Set<String> set = new HashSet<>();
         for (Student s : students) {
-            set.add(s.getDepartment());
+            if (s.getDepartment() != null && !s.getDepartment().isBlank()) {
+                set.add(s.getDepartment());
+            }
         }
         return set;
     }
