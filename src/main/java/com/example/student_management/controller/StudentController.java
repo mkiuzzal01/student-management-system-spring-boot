@@ -33,6 +33,14 @@ public class StudentController {
         return service.getAll();
     }
 
+    // FIND BY ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Student> getById(@PathVariable int id) {
+        return service.findById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     // SORT ID
     @GetMapping("/sort/id")
     public List<Student> sortId() {
