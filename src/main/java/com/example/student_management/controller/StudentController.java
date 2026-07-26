@@ -53,6 +53,12 @@ public class StudentController {
         return service.sortByCgpa();
     }
 
+    // SEARCH BY DEPARTMENT
+    @GetMapping("/search")
+    public List<Student> searchByDepartment(@RequestParam String department) {
+        return service.findByDepartment(department);
+    }
+
     // UNIQUE DEPARTMENTS
     @GetMapping("/departments")
     public Set<String> departments() {
