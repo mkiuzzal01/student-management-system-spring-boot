@@ -81,6 +81,15 @@ public class StudentController {
         return service.pop();
     }
 
+    // UPDATE BY ID
+    @PutMapping("/{id}")
+    public ResponseEntity<String> update(@PathVariable int id, @RequestBody Student s) {
+        boolean updated = service.updateStudent(id, s);
+        return updated
+                ? ResponseEntity.ok("Student updated")
+                : ResponseEntity.badRequest().body("Student not found or invalid CGPA");
+    }
+
     // SAVE FILE
     @PostMapping("/save")
     public String save() {
