@@ -90,6 +90,15 @@ public class StudentController {
                 : ResponseEntity.badRequest().body("Student not found or invalid CGPA");
     }
 
+    // DELETE BY ID
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> delete(@PathVariable int id) {
+        boolean removed = service.deleteById(id);
+        return removed
+                ? ResponseEntity.ok("Student deleted")
+                : ResponseEntity.notFound().build();
+    }
+
     // SAVE FILE
     @PostMapping("/save")
     public String save() {
