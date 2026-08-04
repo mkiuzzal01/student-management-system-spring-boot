@@ -106,9 +106,11 @@ public class StudentController {
         return "Saved to file";
     }
 
-    // LOAD FILE
+    // LOAD FILE & RESTORE IN-MEMORY STATE
     @GetMapping("/load")
     public ArrayList<Student> load() {
-        return FileUtil.load();
+        ArrayList<Student> loaded = FileUtil.load();
+        service.replaceAllFromStorage(loaded);
+        return loaded;
     }
 }
