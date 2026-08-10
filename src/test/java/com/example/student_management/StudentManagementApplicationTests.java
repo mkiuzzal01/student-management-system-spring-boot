@@ -24,4 +24,14 @@ class StudentManagementApplicationTests {
         assertTrue(service.addStudent(new Student(101, "Dup", "CSE", 3.5)).contains("already exists"));
         assertTrue(service.addStudent(new Student(102, "Bad", "EEE", 4.5)).contains("CGPA"));
     }
+    @Test
+    void sortsStudentsByIdAndDescendingCgpa() {
+        StudentService service = new StudentService();
+        service.addStudent(new Student(20, "Bob", "EEE", 3.4));
+        service.addStudent(new Student(10, "Carol", "CSE", 3.9));
+        List<Student> byId = service.sortById();
+        assertEquals(10, byId.get(0).getId());
+        List<Student> byCgpa = service.sortByCgpa();
+        assertEquals(3.9, byCgpa.get(0).getCgpa());
+    }
 }
