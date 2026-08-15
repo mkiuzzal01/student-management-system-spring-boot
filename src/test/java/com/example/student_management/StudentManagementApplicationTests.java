@@ -34,4 +34,15 @@ class StudentManagementApplicationTests {
         List<Student> byCgpa = service.sortByCgpa();
         assertEquals(3.9, byCgpa.get(0).getCgpa());
     }
+    @Test
+    void maintainsMaxThreeItemsOnRecentStackAndUniqueDepartments() {
+        StudentService service = new StudentService();
+        service.addStudent(new Student(1, "A", "CSE", 3.5));
+        service.addStudent(new Student(2, "B", "CSE", 3.6));
+        service.addStudent(new Student(3, "C", "EEE", 3.7));
+        service.addStudent(new Student(4, "D", "Law", 3.8));
+        assertEquals(3, service.getStack().size());
+        assertEquals(4, service.peek().getId());
+        assertEquals(Set.of("CSE", "EEE", "Law"), service.departments());
+    }
 }
