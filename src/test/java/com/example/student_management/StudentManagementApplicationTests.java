@@ -45,4 +45,13 @@ class StudentManagementApplicationTests {
         assertEquals(4, service.peek().getId());
         assertEquals(Set.of("CSE", "EEE", "Law"), service.departments());
     }
+    @Test
+    void supportsUpdateAndDeleteById() {
+        StudentService service = new StudentService();
+        service.addStudent(new Student(5, "Tariq", "CSE", 3.2));
+        assertTrue(service.updateStudent(5, new Student(5, "Tariq Updated", "SE", 3.7)));
+        assertEquals("SE", service.findById(5).orElseThrow().getDepartment());
+        assertTrue(service.deleteById(5));
+        assertTrue(service.findById(5).isEmpty());
+    }
 }
