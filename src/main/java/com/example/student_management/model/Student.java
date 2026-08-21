@@ -1,5 +1,7 @@
 package com.example.student_management.model;
 
+import java.util.Objects;
+
 import java.io.Serializable;
 
 public class Student implements Serializable, Comparable<Student> {
@@ -57,6 +59,18 @@ public class Student implements Serializable, Comparable<Student> {
     @Override
     public int compareTo(Student other) {
         return Integer.compare(this.id, other.id);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student student)) return false;
+        return id == student.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
     @Override
